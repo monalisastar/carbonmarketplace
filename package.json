@@ -1,0 +1,42 @@
+{
+  "name": "contracts",
+  "version": "1.0.0",
+  "description": "CarbonNet Smart Contracts for Carbon Credit Marketplace",
+  "main": "index.js",
+  "scripts": {
+    "compile": "hardhat compile",
+    "clean": "hardhat clean",
+    "test": "hardhat test",
+    "node": "hardhat node",
+    "deploy:local": "hardhat run scripts/deploy.ts --network localhost",
+    "deploy:amoy": "hardhat run scripts/deploy.ts --network amoy"
+  },
+  "keywords": [
+    "carbon",
+    "credits",
+    "hardhat",
+    "solidity",
+    "marketplace"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "@openzeppelin/contracts": "^4.9.6",
+    "@types/node": "^22.18.0",
+    "hardhat": "^2.26.3",
+    "shadcn": "^3.0.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.2"
+  },
+  "dependencies": {
+    "@web3-react/core": "^8.2.3",
+    "@web3-react/injected-connector": "^6.0.7",
+    "clsx": "^2.1.1",
+    "dotenv": "^16.4.5",
+    "ethers": "^6.15.0",
+    "framer-motion": "^12.23.12",
+    "lucide-react": "^0.542.0",
+    "tailwind-merge": "^3.3.1"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "projects": [
+    { "name": "Clean Cooking Project", "baseURI": "https://example.com/meta/", "credits": 100, "priceETH": 0.01 },
+    { "name": "Solar Energy Project", "baseURI": "https://example.com/meta/", "credits": 50, "priceETH": 0.02 },
+    { "name": "Reforestation Project", "baseURI": "https://example.com/meta/", "credits": 75, "priceETH": 0.015 }
+  ],
+  "users": [
+    "user1",
+    "user2",
+    "user3"
+  ]
+}
