@@ -1,21 +1,31 @@
-// scripts/deploy.ts
-import hardhatPkg from "hardhat";
-const { ethers } = hardhatPkg;
+import hardhat from "hardhat";
+const { ethers } = hardhat;
 
 async function main() {
-  const [deployer] = await ethers.getSigners();
-  console.log("Deploying contracts with account:", deployer.address);
+  const [deployer, signer1, signer2, signer3] = await ethers.getSigners();
+  console.log("Deploying contracts with:", deployer.address);
 
-  const CarbonCreditDEX = await ethers.getContractFactory("CarbonCreditDEX");
+  // === Deploy MultiSigVerificationOracle ===
+  const signers = [signer1.address, signer2.address, signer3.address];
+  const threshold = 2;
 
-  // Deploy contract
-  const carbonCreditDEX = await CarbonCreditDEX.deploy(
-    "https://example.com/api/metadata/{id}.json"
-  );
+  const Oracle = await ethers.getContractFactory("MultiSigVerificationOracle");
+  const oracle = await Oracle.deploy(signers, threshold);
+  await oracle.waitForDeployment();
 
-  await carbonCreditDEX.waitForDeployment();
+  console.log("Oracle deployed to:", await oracle.getAddress());
 
-  console.log("CarbonCreditDEX deployed to:", await carbonCreditDEX.getAddress());
+  // === Deploy CarbonCreditDEX ===
+  const Dex = await ethers.getContractFactory("CarbonCreditDEX");
+  const dex = await Dex.deploy("https://example.com/metadata/{id}.json");
+  await dex.waitForDeployment();
+
+  console.log("DEX deployed to:", await dex.getAddress());
+
+  // === Optional linking ===
+  // const tx = await dex.setVerificationOracle(await oracle.getAddress());
+  // await tx.wait();
+  // console.log("DEX linked to Oracle:", await oracle.getAddress());
 }
 
 main().catch((error) => {

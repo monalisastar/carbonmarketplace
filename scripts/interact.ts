@@ -1,63 +1,80 @@
 // scripts/interact.ts
-import { ethers } from "hardhat";
-import { parseEther } from "ethers";
+const { ethers } = require("hardhat");
+const {
+  createProject,
+  getProject,
+  verifyProject,
+  mintCreditsBatch,
+  depositCredits,
+  listDepositedCredits,
+  buyFromListing,
+  getProjectCredits,
+} = require("./helpers.js");
 
-async function main() {
-  const [admin, user1, user2] = await ethers.getSigners();
+const main = async () => {
+  try {
+    const [deployer, buyer] = await ethers.getSigners();
 
-  // Replace with your deployed contract address
-  const contractAddress = "0xa82fF9aFd8f496c3d6ac40E2a0F282E47488CFc9";
+    console.log("=== 1️⃣ Creating project ===");
+    const { projectId, receipt } = await createProject(
+      "Forest Reforestation",
+      "Reforestation",
+      "Kenya",
+      1000,
+      deployer
+    );
+    console.log("Project ID:", projectId.toString());
+    console.log("Transaction hash:", receipt.transactionHash);
 
-  // Connect to the contract
-  const CarbonCreditDEX = await ethers.getContractFactory("CarbonCreditDEX");
-  const carbonDEX = CarbonCreditDEX.attach(contractAddress);
+    const project = await getProject(projectId);
+    console.log("Project details:", {
+      name: project.name,
+      projectType: project.projectType,
+      location: project.location,
+      totalCredits: project.totalCredits.toString(),
+      mintedCredits: project.mintedCredits.toString(),
+      retiredCredits: project.retiredCredits.toString(),
+      exists: project.exists,
+    });
 
-  console.log("Connected to CarbonCreditDEX at:", await carbonDEX.getAddress());
+    console.log("\n=== 2️⃣ Verifying project ===");
+    await verifyProject(projectId, true, deployer);
+    console.log("Project verified ✅");
 
-  /*** 1️⃣ Create a Project ***/
-  const tx1 = await carbonDEX.createProject(
-    "Sunking Clean Cooking",
-    "Clean Cooking",
-    "Kenya",
-    5 // total credits
-  );
-  await tx1.wait();
-  console.log("Project created!");
+    console.log("\n=== 3️⃣ Minting credits ===");
+    // Example: mint 3 credits with registry IDs as strings
+    const registryIds = ["1", "2", "3"];
+    const mintTx = await mintCreditsBatch(projectId, registryIds, deployer.address, deployer);
+    console.log("Credits minted, tx hash:", mintTx.transactionHash);
 
-  /*** 2️⃣ Batch Mint Credits ***/
-  const registryIds = [
-    "VER1234",
-    "VER1235",
-    "VER1236",
-    "VER1237",
-    "VER1238"
-  ];
-  const tx2 = await carbonDEX.mintCreditsBatch(1, registryIds, admin.address);
-  await tx2.wait();
-  console.log("Batch credits minted!");
+    console.log("\n=== 4️⃣ Depositing credits ===");
+    // Convert read-only array to normal array of BigInts
+    const projectCreditsResult = await getProjectCredits(projectId);
+    const projectCredits = projectCreditsResult.map((c) => BigInt(c.toString()));
 
-  /*** 3️⃣ List a Credit for Sale ***/
-  const tx3 = await carbonDEX.listCredit(1, parseEther("0.1"));
-  await tx3.wait();
-  console.log("Credit #1 listed for sale at 0.1 ETH!");
+    const depositTx = await depositCredits(projectCredits, deployer);
+    console.log("Credits deposited, tx hash:", depositTx.transactionHash);
 
-  /*** 4️⃣ Buy a Credit as user1 ***/
-  const tx4 = await carbonDEX.connect(user1).buyCredit(1, { value: parseEther("0.1") });
-  await tx4.wait();
-  console.log("User1 bought Credit #1!");
+    console.log("\n=== 5️⃣ Listing credits for sale ===");
+    const pricePerUnit = ethers.parseEther("0.01"); // 0.01 ETH per credit
+    const expiry = Math.floor(Date.now() / 1000) + 86400; // 24h from now
+    const listTx = await listDepositedCredits(projectCredits, pricePerUnit, expiry, deployer);
+    console.log("Credits listed, tx hash:", listTx.transactionHash);
 
-  /*** 5️⃣ Retire a Credit ***/
-  const tx5 = await carbonDEX.retireCredit(2);
-  await tx5.wait();
-  console.log("Credit #2 retired!");
+    console.log("\n=== 6️⃣ Simulating purchase (buyer) ===");
+    const listingId = 0; // first listing
+    const quantity = 2;
+    const totalValue = pricePerUnit * BigInt(quantity); // BigInt multiplication
+    const buyTx = await buyFromListing(listingId, quantity, totalValue, buyer);
+    console.log("Credits purchased, tx hash:", buyTx.transactionHash);
 
-  /*** 6️⃣ Fetch Project Credits ***/
-  // Ensure your contract has `getProjectCredits(projectId)` implemented
-  const credits = await carbonDEX.getProjectCredits(1);
-  console.log("Project 1 credits:", credits.map(c => c.toString()));
-}
+    console.log("\n✅ Full marketplace workflow completed successfully!");
+  } catch (err) {
+    console.error("Error:", err);
+  }
+};
 
-main().catch((error) => {
-  console.error(error);
-  process.exitCode = 1;
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
 });

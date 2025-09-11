@@ -28,44 +28,87 @@ export interface CarbonCreditDEXInterface extends Interface {
     nameOrSignature:
       | "balanceOf"
       | "balanceOfBatch"
-      | "buyCredit"
+      | "bidRemaining"
+      | "bids"
+      | "buyFromListing"
+      | "cancelBid"
       | "cancelListing"
       | "createProject"
       | "credits"
+      | "depositCredits"
+      | "deposited"
+      | "depositorOf"
+      | "extendListingExpiry"
+      | "feeRecipient"
+      | "fulfillBid"
+      | "getCredit"
+      | "getListingCreditIdsSlice"
+      | "getListingMeta"
+      | "getListingsByProject"
       | "getProjectCredits"
       | "isApprovedForAll"
-      | "listCredit"
+      | "listDepositedCredits"
+      | "listedIn"
+      | "listingSize"
       | "listings"
       | "mintCreditsBatch"
+      | "nextBidId"
       | "nextCreditId"
       | "nextListingId"
       | "nextProjectId"
       | "owner"
+      | "pendingWithdrawals"
+      | "placeBid"
+      | "platformFeeBps"
       | "projectCredits"
+      | "projectListings"
       | "projects"
       | "renounceOwnership"
       | "retireCredit"
       | "safeBatchTransferFrom"
       | "safeTransferFrom"
       | "setApprovalForAll"
+      | "setFeeRecipient"
+      | "setPlatformFeeBps"
+      | "setProjectVerified"
+      | "setSettlementToken"
+      | "settlementToken"
       | "supportsInterface"
       | "transferOwnership"
+      | "updateListingPrice"
       | "uri"
+      | "verifiedProject"
+      | "withdrawDepositedCredits"
+      | "withdrawPending"
   ): FunctionFragment;
 
   getEvent(
     nameOrSignatureOrTopic:
       | "ApprovalForAll"
-      | "CreditListed"
+      | "BidCancelled"
+      | "BidFilled"
+      | "BidPlaced"
       | "CreditMinted"
       | "CreditRetired"
       | "CreditSold"
+      | "Deposited"
+      | "FeeRecipientUpdated"
       | "ListingCancelled"
+      | "ListingCreated"
+      | "ListingExpiryExtended"
+      | "ListingFilled"
+      | "ListingPriceUpdated"
+      | "ListingSizeChanged"
+      | "ListingWithdrawn"
       | "OwnershipTransferred"
+      | "PlatformFeeUpdated"
       | "ProjectCreated"
+      | "ProjectVerified"
+      | "SettlementTokenUpdated"
       | "TransferBatch"
       | "TransferSingle"
       | "URI"
+      | "WithdrawnDeposit"
   ): EventFragment;
 
   encodeFunctionData(
@@ -77,7 +120,16 @@ export interface CarbonCreditDEXInterface extends Interface {
     values: [AddressLike[], BigNumberish[]]
   ): string;
   encodeFunctionData(
-    functionFragment: "buyCredit",
+    functionFragment: "bidRemaining",
+    values: [BigNumberish]
+  ): string;
+  encodeFunctionData(functionFragment: "bids", values: [BigNumberish]): string;
+  encodeFunctionData(
+    functionFragment: "buyFromListing",
+    values: [BigNumberish, BigNumberish]
+  ): string;
+  encodeFunctionData(
+    functionFragment: "cancelBid",
     values: [BigNumberish]
   ): string;
   encodeFunctionData(
@@ -93,6 +145,46 @@ export interface CarbonCreditDEXInterface extends Interface {
     values: [BigNumberish]
   ): string;
   encodeFunctionData(
+    functionFragment: "depositCredits",
+    values: [BigNumberish[]]
+  ): string;
+  encodeFunctionData(
+    functionFragment: "deposited",
+    values: [BigNumberish]
+  ): string;
+  encodeFunctionData(
+    functionFragment: "depositorOf",
+    values: [BigNumberish]
+  ): string;
+  encodeFunctionData(
+    functionFragment: "extendListingExpiry",
+    values: [BigNumberish, BigNumberish]
+  ): string;
+  encodeFunctionData(
+    functionFragment: "feeRecipient",
+    values?: undefined
+  ): string;
+  encodeFunctionData(
+    functionFragment: "fulfillBid",
+    values: [BigNumberish, BigNumberish[]]
+  ): string;
+  encodeFunctionData(
+    functionFragment: "getCredit",
+    values: [BigNumberish]
+  ): string;
+  encodeFunctionData(
+    functionFragment: "getListingCreditIdsSlice",
+    values: [BigNumberish, BigNumberish, BigNumberish]
+  ): string;
+  encodeFunctionData(
+    functionFragment: "getListingMeta",
+    values: [BigNumberish]
+  ): string;
+  encodeFunctionData(
+    functionFragment: "getListingsByProject",
+    values: [BigNumberish]
+  ): string;
+  encodeFunctionData(
     functionFragment: "getProjectCredits",
     values: [BigNumberish]
   ): string;
@@ -101,8 +193,16 @@ export interface CarbonCreditDEXInterface extends Interface {
     values: [AddressLike, AddressLike]
   ): string;
   encodeFunctionData(
-    functionFragment: "listCredit",
-    values: [BigNumberish, BigNumberish]
+    functionFragment: "listDepositedCredits",
+    values: [BigNumberish[], BigNumberish, BigNumberish]
+  ): string;
+  encodeFunctionData(
+    functionFragment: "listedIn",
+    values: [BigNumberish]
+  ): string;
+  encodeFunctionData(
+    functionFragment: "listingSize",
+    values: [BigNumberish]
   ): string;
   encodeFunctionData(
     functionFragment: "listings",
@@ -112,6 +212,7 @@ export interface CarbonCreditDEXInterface extends Interface {
     functionFragment: "mintCreditsBatch",
     values: [BigNumberish, string[], AddressLike]
   ): string;
+  encodeFunctionData(functionFragment: "nextBidId", values?: undefined): string;
   encodeFunctionData(
     functionFragment: "nextCreditId",
     values?: undefined
@@ -126,7 +227,23 @@ export interface CarbonCreditDEXInterface extends Interface {
   ): string;
   encodeFunctionData(functionFragment: "owner", values?: undefined): string;
   encodeFunctionData(
+    functionFragment: "pendingWithdrawals",
+    values: [AddressLike]
+  ): string;
+  encodeFunctionData(
+    functionFragment: "placeBid",
+    values: [BigNumberish, BigNumberish, BigNumberish]
+  ): string;
+  encodeFunctionData(
+    functionFragment: "platformFeeBps",
+    values?: undefined
+  ): string;
+  encodeFunctionData(
     functionFragment: "projectCredits",
+    values: [BigNumberish, BigNumberish]
+  ): string;
+  encodeFunctionData(
+    functionFragment: "projectListings",
     values: [BigNumberish, BigNumberish]
   ): string;
   encodeFunctionData(
@@ -160,6 +277,26 @@ export interface CarbonCreditDEXInterface extends Interface {
     values: [AddressLike, boolean]
   ): string;
   encodeFunctionData(
+    functionFragment: "setFeeRecipient",
+    values: [AddressLike]
+  ): string;
+  encodeFunctionData(
+    functionFragment: "setPlatformFeeBps",
+    values: [BigNumberish]
+  ): string;
+  encodeFunctionData(
+    functionFragment: "setProjectVerified",
+    values: [BigNumberish, boolean]
+  ): string;
+  encodeFunctionData(
+    functionFragment: "setSettlementToken",
+    values: [AddressLike]
+  ): string;
+  encodeFunctionData(
+    functionFragment: "settlementToken",
+    values?: undefined
+  ): string;
+  encodeFunctionData(
     functionFragment: "supportsInterface",
     values: [BytesLike]
   ): string;
@@ -167,14 +304,39 @@ export interface CarbonCreditDEXInterface extends Interface {
     functionFragment: "transferOwnership",
     values: [AddressLike]
   ): string;
+  encodeFunctionData(
+    functionFragment: "updateListingPrice",
+    values: [BigNumberish, BigNumberish]
+  ): string;
   encodeFunctionData(functionFragment: "uri", values: [BigNumberish]): string;
+  encodeFunctionData(
+    functionFragment: "verifiedProject",
+    values: [BigNumberish]
+  ): string;
+  encodeFunctionData(
+    functionFragment: "withdrawDepositedCredits",
+    values: [BigNumberish[]]
+  ): string;
+  encodeFunctionData(
+    functionFragment: "withdrawPending",
+    values?: undefined
+  ): string;
 
   decodeFunctionResult(functionFragment: "balanceOf", data: BytesLike): Result;
   decodeFunctionResult(
     functionFragment: "balanceOfBatch",
     data: BytesLike
   ): Result;
-  decodeFunctionResult(functionFragment: "buyCredit", data: BytesLike): Result;
+  decodeFunctionResult(
+    functionFragment: "bidRemaining",
+    data: BytesLike
+  ): Result;
+  decodeFunctionResult(functionFragment: "bids", data: BytesLike): Result;
+  decodeFunctionResult(
+    functionFragment: "buyFromListing",
+    data: BytesLike
+  ): Result;
+  decodeFunctionResult(functionFragment: "cancelBid", data: BytesLike): Result;
   decodeFunctionResult(
     functionFragment: "cancelListing",
     data: BytesLike
@@ -185,6 +347,37 @@ export interface CarbonCreditDEXInterface extends Interface {
   ): Result;
   decodeFunctionResult(functionFragment: "credits", data: BytesLike): Result;
   decodeFunctionResult(
+    functionFragment: "depositCredits",
+    data: BytesLike
+  ): Result;
+  decodeFunctionResult(functionFragment: "deposited", data: BytesLike): Result;
+  decodeFunctionResult(
+    functionFragment: "depositorOf",
+    data: BytesLike
+  ): Result;
+  decodeFunctionResult(
+    functionFragment: "extendListingExpiry",
+    data: BytesLike
+  ): Result;
+  decodeFunctionResult(
+    functionFragment: "feeRecipient",
+    data: BytesLike
+  ): Result;
+  decodeFunctionResult(functionFragment: "fulfillBid", data: BytesLike): Result;
+  decodeFunctionResult(functionFragment: "getCredit", data: BytesLike): Result;
+  decodeFunctionResult(
+    functionFragment: "getListingCreditIdsSlice",
+    data: BytesLike
+  ): Result;
+  decodeFunctionResult(
+    functionFragment: "getListingMeta",
+    data: BytesLike
+  ): Result;
+  decodeFunctionResult(
+    functionFragment: "getListingsByProject",
+    data: BytesLike
+  ): Result;
+  decodeFunctionResult(
     functionFragment: "getProjectCredits",
     data: BytesLike
   ): Result;
@@ -192,12 +385,21 @@ export interface CarbonCreditDEXInterface extends Interface {
     functionFragment: "isApprovedForAll",
     data: BytesLike
   ): Result;
-  decodeFunctionResult(functionFragment: "listCredit", data: BytesLike): Result;
+  decodeFunctionResult(
+    functionFragment: "listDepositedCredits",
+    data: BytesLike
+  ): Result;
+  decodeFunctionResult(functionFragment: "listedIn", data: BytesLike): Result;
+  decodeFunctionResult(
+    functionFragment: "listingSize",
+    data: BytesLike
+  ): Result;
   decodeFunctionResult(functionFragment: "listings", data: BytesLike): Result;
   decodeFunctionResult(
     functionFragment: "mintCreditsBatch",
     data: BytesLike
   ): Result;
+  decodeFunctionResult(functionFragment: "nextBidId", data: BytesLike): Result;
   decodeFunctionResult(
     functionFragment: "nextCreditId",
     data: BytesLike
@@ -212,7 +414,20 @@ export interface CarbonCreditDEXInterface extends Interface {
   ): Result;
   decodeFunctionResult(functionFragment: "owner", data: BytesLike): Result;
   decodeFunctionResult(
+    functionFragment: "pendingWithdrawals",
+    data: BytesLike
+  ): Result;
+  decodeFunctionResult(functionFragment: "placeBid", data: BytesLike): Result;
+  decodeFunctionResult(
+    functionFragment: "platformFeeBps",
+    data: BytesLike
+  ): Result;
+  decodeFunctionResult(
     functionFragment: "projectCredits",
+    data: BytesLike
+  ): Result;
+  decodeFunctionResult(
+    functionFragment: "projectListings",
     data: BytesLike
   ): Result;
   decodeFunctionResult(functionFragment: "projects", data: BytesLike): Result;
@@ -237,6 +452,26 @@ export interface CarbonCreditDEXInterface extends Interface {
     data: BytesLike
   ): Result;
   decodeFunctionResult(
+    functionFragment: "setFeeRecipient",
+    data: BytesLike
+  ): Result;
+  decodeFunctionResult(
+    functionFragment: "setPlatformFeeBps",
+    data: BytesLike
+  ): Result;
+  decodeFunctionResult(
+    functionFragment: "setProjectVerified",
+    data: BytesLike
+  ): Result;
+  decodeFunctionResult(
+    functionFragment: "setSettlementToken",
+    data: BytesLike
+  ): Result;
+  decodeFunctionResult(
+    functionFragment: "settlementToken",
+    data: BytesLike
+  ): Result;
+  decodeFunctionResult(
     functionFragment: "supportsInterface",
     data: BytesLike
   ): Result;
@@ -244,7 +479,23 @@ export interface CarbonCreditDEXInterface extends Interface {
     functionFragment: "transferOwnership",
     data: BytesLike
   ): Result;
+  decodeFunctionResult(
+    functionFragment: "updateListingPrice",
+    data: BytesLike
+  ): Result;
   decodeFunctionResult(functionFragment: "uri", data: BytesLike): Result;
+  decodeFunctionResult(
+    functionFragment: "verifiedProject",
+    data: BytesLike
+  ): Result;
+  decodeFunctionResult(
+    functionFragment: "withdrawDepositedCredits",
+    data: BytesLike
+  ): Result;
+  decodeFunctionResult(
+    functionFragment: "withdrawPending",
+    data: BytesLike
+  ): Result;
 }
 
 export namespace ApprovalForAllEvent {
@@ -269,24 +520,71 @@ export namespace ApprovalForAllEvent {
   export type LogDescription = TypedLogDescription<Event>;
 }
 
-export namespace CreditListedEvent {
+export namespace BidCancelledEvent {
+  export type InputTuple = [bidId: BigNumberish, remainingRefund: BigNumberish];
+  export type OutputTuple = [bidId: bigint, remainingRefund: bigint];
+  export interface OutputObject {
+    bidId: bigint;
+    remainingRefund: bigint;
+  }
+  export type Event = TypedContractEvent<InputTuple, OutputTuple, OutputObject>;
+  export type Filter = TypedDeferredTopicFilter<Event>;
+  export type Log = TypedEventLog<Event>;
+  export type LogDescription = TypedLogDescription<Event>;
+}
+
+export namespace BidFilledEvent {
   export type InputTuple = [
-    listingId: BigNumberish,
-    creditId: BigNumberish,
-    price: BigNumberish,
-    seller: AddressLike
+    bidId: BigNumberish,
+    projectId: BigNumberish,
+    seller: AddressLike,
+    creditIds: BigNumberish[],
+    totalPaid: BigNumberish
   ];
   export type OutputTuple = [
-    listingId: bigint,
-    creditId: bigint,
-    price: bigint,
-    seller: string
+    bidId: bigint,
+    projectId: bigint,
+    seller: string,
+    creditIds: bigint[],
+    totalPaid: bigint
   ];
   export interface OutputObject {
-    listingId: bigint;
-    creditId: bigint;
-    price: bigint;
+    bidId: bigint;
+    projectId: bigint;
     seller: string;
+    creditIds: bigint[];
+    totalPaid: bigint;
+  }
+  export type Event = TypedContractEvent<InputTuple, OutputTuple, OutputObject>;
+  export type Filter = TypedDeferredTopicFilter<Event>;
+  export type Log = TypedEventLog<Event>;
+  export type LogDescription = TypedLogDescription<Event>;
+}
+
+export namespace BidPlacedEvent {
+  export type InputTuple = [
+    bidId: BigNumberish,
+    projectId: BigNumberish,
+    bidder: AddressLike,
+    pricePerUnit: BigNumberish,
+    quantity: BigNumberish,
+    totalEscrowed: BigNumberish
+  ];
+  export type OutputTuple = [
+    bidId: bigint,
+    projectId: bigint,
+    bidder: string,
+    pricePerUnit: bigint,
+    quantity: bigint,
+    totalEscrowed: bigint
+  ];
+  export interface OutputObject {
+    bidId: bigint;
+    projectId: bigint;
+    bidder: string;
+    pricePerUnit: bigint;
+    quantity: bigint;
+    totalEscrowed: bigint;
   }
   export type Event = TypedContractEvent<InputTuple, OutputTuple, OutputObject>;
   export type Filter = TypedDeferredTopicFilter<Event>;
@@ -334,19 +632,44 @@ export namespace CreditSoldEvent {
     listingId: BigNumberish,
     creditId: BigNumberish,
     buyer: AddressLike,
-    price: BigNumberish
+    pricePerUnit: BigNumberish
   ];
   export type OutputTuple = [
     listingId: bigint,
     creditId: bigint,
     buyer: string,
-    price: bigint
+    pricePerUnit: bigint
   ];
   export interface OutputObject {
     listingId: bigint;
     creditId: bigint;
     buyer: string;
-    price: bigint;
+    pricePerUnit: bigint;
+  }
+  export type Event = TypedContractEvent<InputTuple, OutputTuple, OutputObject>;
+  export type Filter = TypedDeferredTopicFilter<Event>;
+  export type Log = TypedEventLog<Event>;
+  export type LogDescription = TypedLogDescription<Event>;
+}
+
+export namespace DepositedEvent {
+  export type InputTuple = [owner: AddressLike, creditId: BigNumberish];
+  export type OutputTuple = [owner: string, creditId: bigint];
+  export interface OutputObject {
+    owner: string;
+    creditId: bigint;
+  }
+  export type Event = TypedContractEvent<InputTuple, OutputTuple, OutputObject>;
+  export type Filter = TypedDeferredTopicFilter<Event>;
+  export type Log = TypedEventLog<Event>;
+  export type LogDescription = TypedLogDescription<Event>;
+}
+
+export namespace FeeRecipientUpdatedEvent {
+  export type InputTuple = [newRecipient: AddressLike];
+  export type OutputTuple = [newRecipient: string];
+  export interface OutputObject {
+    newRecipient: string;
   }
   export type Event = TypedContractEvent<InputTuple, OutputTuple, OutputObject>;
   export type Filter = TypedDeferredTopicFilter<Event>;
@@ -355,6 +678,134 @@ export namespace CreditSoldEvent {
 }
 
 export namespace ListingCancelledEvent {
+  export type InputTuple = [listingId: BigNumberish];
+  export type OutputTuple = [listingId: bigint];
+  export interface OutputObject {
+    listingId: bigint;
+  }
+  export type Event = TypedContractEvent<InputTuple, OutputTuple, OutputObject>;
+  export type Filter = TypedDeferredTopicFilter<Event>;
+  export type Log = TypedEventLog<Event>;
+  export type LogDescription = TypedLogDescription<Event>;
+}
+
+export namespace ListingCreatedEvent {
+  export type InputTuple = [
+    listingId: BigNumberish,
+    projectId: BigNumberish,
+    seller: AddressLike,
+    pricePerUnit: BigNumberish,
+    initialSize: BigNumberish,
+    expiry: BigNumberish
+  ];
+  export type OutputTuple = [
+    listingId: bigint,
+    projectId: bigint,
+    seller: string,
+    pricePerUnit: bigint,
+    initialSize: bigint,
+    expiry: bigint
+  ];
+  export interface OutputObject {
+    listingId: bigint;
+    projectId: bigint;
+    seller: string;
+    pricePerUnit: bigint;
+    initialSize: bigint;
+    expiry: bigint;
+  }
+  export type Event = TypedContractEvent<InputTuple, OutputTuple, OutputObject>;
+  export type Filter = TypedDeferredTopicFilter<Event>;
+  export type Log = TypedEventLog<Event>;
+  export type LogDescription = TypedLogDescription<Event>;
+}
+
+export namespace ListingExpiryExtendedEvent {
+  export type InputTuple = [
+    listingId: BigNumberish,
+    oldExpiry: BigNumberish,
+    newExpiry: BigNumberish
+  ];
+  export type OutputTuple = [
+    listingId: bigint,
+    oldExpiry: bigint,
+    newExpiry: bigint
+  ];
+  export interface OutputObject {
+    listingId: bigint;
+    oldExpiry: bigint;
+    newExpiry: bigint;
+  }
+  export type Event = TypedContractEvent<InputTuple, OutputTuple, OutputObject>;
+  export type Filter = TypedDeferredTopicFilter<Event>;
+  export type Log = TypedEventLog<Event>;
+  export type LogDescription = TypedLogDescription<Event>;
+}
+
+export namespace ListingFilledEvent {
+  export type InputTuple = [
+    listingId: BigNumberish,
+    projectId: BigNumberish,
+    buyer: AddressLike,
+    creditIds: BigNumberish[],
+    totalPaid: BigNumberish
+  ];
+  export type OutputTuple = [
+    listingId: bigint,
+    projectId: bigint,
+    buyer: string,
+    creditIds: bigint[],
+    totalPaid: bigint
+  ];
+  export interface OutputObject {
+    listingId: bigint;
+    projectId: bigint;
+    buyer: string;
+    creditIds: bigint[];
+    totalPaid: bigint;
+  }
+  export type Event = TypedContractEvent<InputTuple, OutputTuple, OutputObject>;
+  export type Filter = TypedDeferredTopicFilter<Event>;
+  export type Log = TypedEventLog<Event>;
+  export type LogDescription = TypedLogDescription<Event>;
+}
+
+export namespace ListingPriceUpdatedEvent {
+  export type InputTuple = [
+    listingId: BigNumberish,
+    oldPrice: BigNumberish,
+    newPrice: BigNumberish
+  ];
+  export type OutputTuple = [
+    listingId: bigint,
+    oldPrice: bigint,
+    newPrice: bigint
+  ];
+  export interface OutputObject {
+    listingId: bigint;
+    oldPrice: bigint;
+    newPrice: bigint;
+  }
+  export type Event = TypedContractEvent<InputTuple, OutputTuple, OutputObject>;
+  export type Filter = TypedDeferredTopicFilter<Event>;
+  export type Log = TypedEventLog<Event>;
+  export type LogDescription = TypedLogDescription<Event>;
+}
+
+export namespace ListingSizeChangedEvent {
+  export type InputTuple = [listingId: BigNumberish, newSize: BigNumberish];
+  export type OutputTuple = [listingId: bigint, newSize: bigint];
+  export interface OutputObject {
+    listingId: bigint;
+    newSize: bigint;
+  }
+  export type Event = TypedContractEvent<InputTuple, OutputTuple, OutputObject>;
+  export type Filter = TypedDeferredTopicFilter<Event>;
+  export type Log = TypedEventLog<Event>;
+  export type LogDescription = TypedLogDescription<Event>;
+}
+
+export namespace ListingWithdrawnEvent {
   export type InputTuple = [listingId: BigNumberish];
   export type OutputTuple = [listingId: bigint];
   export interface OutputObject {
@@ -379,6 +830,18 @@ export namespace OwnershipTransferredEvent {
   export type LogDescription = TypedLogDescription<Event>;
 }
 
+export namespace PlatformFeeUpdatedEvent {
+  export type InputTuple = [newFeeBps: BigNumberish];
+  export type OutputTuple = [newFeeBps: bigint];
+  export interface OutputObject {
+    newFeeBps: bigint;
+  }
+  export type Event = TypedContractEvent<InputTuple, OutputTuple, OutputObject>;
+  export type Filter = TypedDeferredTopicFilter<Event>;
+  export type Log = TypedEventLog<Event>;
+  export type LogDescription = TypedLogDescription<Event>;
+}
+
 export namespace ProjectCreatedEvent {
   export type InputTuple = [
     projectId: BigNumberish,
@@ -394,6 +857,31 @@ export namespace ProjectCreatedEvent {
     projectId: bigint;
     name: string;
     totalCredits: bigint;
+  }
+  export type Event = TypedContractEvent<InputTuple, OutputTuple, OutputObject>;
+  export type Filter = TypedDeferredTopicFilter<Event>;
+  export type Log = TypedEventLog<Event>;
+  export type LogDescription = TypedLogDescription<Event>;
+}
+
+export namespace ProjectVerifiedEvent {
+  export type InputTuple = [projectId: BigNumberish, verified: boolean];
+  export type OutputTuple = [projectId: bigint, verified: boolean];
+  export interface OutputObject {
+    projectId: bigint;
+    verified: boolean;
+  }
+  export type Event = TypedContractEvent<InputTuple, OutputTuple, OutputObject>;
+  export type Filter = TypedDeferredTopicFilter<Event>;
+  export type Log = TypedEventLog<Event>;
+  export type LogDescription = TypedLogDescription<Event>;
+}
+
+export namespace SettlementTokenUpdatedEvent {
+  export type InputTuple = [newSettlementToken: AddressLike];
+  export type OutputTuple = [newSettlementToken: string];
+  export interface OutputObject {
+    newSettlementToken: string;
   }
   export type Event = TypedContractEvent<InputTuple, OutputTuple, OutputObject>;
   export type Filter = TypedDeferredTopicFilter<Event>;
@@ -470,6 +958,19 @@ export namespace URIEvent {
   export type LogDescription = TypedLogDescription<Event>;
 }
 
+export namespace WithdrawnDepositEvent {
+  export type InputTuple = [owner: AddressLike, creditId: BigNumberish];
+  export type OutputTuple = [owner: string, creditId: bigint];
+  export interface OutputObject {
+    owner: string;
+    creditId: bigint;
+  }
+  export type Event = TypedContractEvent<InputTuple, OutputTuple, OutputObject>;
+  export type Filter = TypedDeferredTopicFilter<Event>;
+  export type Log = TypedEventLog<Event>;
+  export type LogDescription = TypedLogDescription<Event>;
+}
+
 export interface CarbonCreditDEX extends BaseContract {
   connect(runner?: ContractRunner | null): CarbonCreditDEX;
   waitForDeployment(): Promise<this>;
@@ -525,7 +1026,30 @@ export interface CarbonCreditDEX extends BaseContract {
     "view"
   >;
 
-  buyCredit: TypedContractMethod<[listingId: BigNumberish], [void], "payable">;
+  bidRemaining: TypedContractMethod<[bidId: BigNumberish], [bigint], "view">;
+
+  bids: TypedContractMethod<
+    [arg0: BigNumberish],
+    [
+      [bigint, string, bigint, bigint, bigint, boolean] & {
+        projectId: bigint;
+        bidder: string;
+        pricePerUnit: bigint;
+        quantity: bigint;
+        filled: bigint;
+        active: boolean;
+      }
+    ],
+    "view"
+  >;
+
+  buyFromListing: TypedContractMethod<
+    [listingId: BigNumberish, quantity: BigNumberish],
+    [void],
+    "payable"
+  >;
+
+  cancelBid: TypedContractMethod<[bidId: BigNumberish], [void], "nonpayable">;
 
   cancelListing: TypedContractMethod<
     [listingId: BigNumberish],
@@ -547,12 +1071,78 @@ export interface CarbonCreditDEX extends BaseContract {
   credits: TypedContractMethod<
     [arg0: BigNumberish],
     [
-      [bigint, string, boolean] & {
+      [bigint, string, boolean, boolean] & {
         projectId: bigint;
         registryId: string;
         retired: boolean;
+        exists: boolean;
       }
     ],
+    "view"
+  >;
+
+  depositCredits: TypedContractMethod<
+    [creditIds: BigNumberish[]],
+    [void],
+    "nonpayable"
+  >;
+
+  deposited: TypedContractMethod<[arg0: BigNumberish], [boolean], "view">;
+
+  depositorOf: TypedContractMethod<[arg0: BigNumberish], [string], "view">;
+
+  extendListingExpiry: TypedContractMethod<
+    [listingId: BigNumberish, newExpiry: BigNumberish],
+    [void],
+    "nonpayable"
+  >;
+
+  feeRecipient: TypedContractMethod<[], [string], "view">;
+
+  fulfillBid: TypedContractMethod<
+    [bidId: BigNumberish, creditIds: BigNumberish[]],
+    [void],
+    "nonpayable"
+  >;
+
+  getCredit: TypedContractMethod<
+    [creditId: BigNumberish],
+    [
+      [bigint, string, boolean, boolean] & {
+        projectId: bigint;
+        registryId: string;
+        retired: boolean;
+        exists: boolean;
+      }
+    ],
+    "view"
+  >;
+
+  getListingCreditIdsSlice: TypedContractMethod<
+    [listingId: BigNumberish, offset: BigNumberish, limit: BigNumberish],
+    [bigint[]],
+    "view"
+  >;
+
+  getListingMeta: TypedContractMethod<
+    [listingId: BigNumberish],
+    [
+      [bigint, string, bigint, bigint, bigint, bigint, boolean] & {
+        projectId: bigint;
+        seller: string;
+        pricePerUnit: bigint;
+        start: bigint;
+        totalSize: bigint;
+        expiry: bigint;
+        active: boolean;
+      }
+    ],
+    "view"
+  >;
+
+  getListingsByProject: TypedContractMethod<
+    [projectId: BigNumberish],
+    [bigint[]],
     "view"
   >;
 
@@ -568,19 +1158,29 @@ export interface CarbonCreditDEX extends BaseContract {
     "view"
   >;
 
-  listCredit: TypedContractMethod<
-    [creditId: BigNumberish, price: BigNumberish],
-    [void],
+  listDepositedCredits: TypedContractMethod<
+    [
+      creditIds: BigNumberish[],
+      pricePerUnit: BigNumberish,
+      expiry: BigNumberish
+    ],
+    [bigint],
     "nonpayable"
   >;
+
+  listedIn: TypedContractMethod<[arg0: BigNumberish], [bigint], "view">;
+
+  listingSize: TypedContractMethod<[listingId: BigNumberish], [bigint], "view">;
 
   listings: TypedContractMethod<
     [arg0: BigNumberish],
     [
-      [bigint, string, bigint, boolean] & {
-        creditId: bigint;
+      [bigint, bigint, string, bigint, bigint, boolean] & {
+        projectId: bigint;
+        start: bigint;
         seller: string;
-        price: bigint;
+        pricePerUnit: bigint;
+        expiry: bigint;
         active: boolean;
       }
     ],
@@ -593,6 +1193,8 @@ export interface CarbonCreditDEX extends BaseContract {
     "nonpayable"
   >;
 
+  nextBidId: TypedContractMethod<[], [bigint], "view">;
+
   nextCreditId: TypedContractMethod<[], [bigint], "view">;
 
   nextListingId: TypedContractMethod<[], [bigint], "view">;
@@ -601,7 +1203,31 @@ export interface CarbonCreditDEX extends BaseContract {
 
   owner: TypedContractMethod<[], [string], "view">;
 
+  pendingWithdrawals: TypedContractMethod<
+    [arg0: AddressLike],
+    [bigint],
+    "view"
+  >;
+
+  placeBid: TypedContractMethod<
+    [
+      projectId: BigNumberish,
+      pricePerUnit: BigNumberish,
+      quantity: BigNumberish
+    ],
+    [bigint],
+    "payable"
+  >;
+
+  platformFeeBps: TypedContractMethod<[], [bigint], "view">;
+
   projectCredits: TypedContractMethod<
+    [arg0: BigNumberish, arg1: BigNumberish],
+    [bigint],
+    "view"
+  >;
+
+  projectListings: TypedContractMethod<
     [arg0: BigNumberish, arg1: BigNumberish],
     [bigint],
     "view"
@@ -610,12 +1236,13 @@ export interface CarbonCreditDEX extends BaseContract {
   projects: TypedContractMethod<
     [arg0: BigNumberish],
     [
-      [string, string, string, bigint, bigint, boolean] & {
+      [string, string, string, bigint, bigint, bigint, boolean] & {
         name: string;
         projectType: string;
         location: string;
         totalCredits: bigint;
         mintedCredits: bigint;
+        retiredCredits: bigint;
         exists: boolean;
       }
     ],
@@ -660,6 +1287,32 @@ export interface CarbonCreditDEX extends BaseContract {
     "nonpayable"
   >;
 
+  setFeeRecipient: TypedContractMethod<
+    [recipient: AddressLike],
+    [void],
+    "nonpayable"
+  >;
+
+  setPlatformFeeBps: TypedContractMethod<
+    [bps: BigNumberish],
+    [void],
+    "nonpayable"
+  >;
+
+  setProjectVerified: TypedContractMethod<
+    [projectId: BigNumberish, verified: boolean],
+    [void],
+    "nonpayable"
+  >;
+
+  setSettlementToken: TypedContractMethod<
+    [token: AddressLike],
+    [void],
+    "nonpayable"
+  >;
+
+  settlementToken: TypedContractMethod<[], [string], "view">;
+
   supportsInterface: TypedContractMethod<
     [interfaceId: BytesLike],
     [boolean],
@@ -672,7 +1325,23 @@ export interface CarbonCreditDEX extends BaseContract {
     "nonpayable"
   >;
 
+  updateListingPrice: TypedContractMethod<
+    [listingId: BigNumberish, newPrice: BigNumberish],
+    [void],
+    "nonpayable"
+  >;
+
   uri: TypedContractMethod<[arg0: BigNumberish], [string], "view">;
+
+  verifiedProject: TypedContractMethod<[arg0: BigNumberish], [boolean], "view">;
+
+  withdrawDepositedCredits: TypedContractMethod<
+    [creditIds: BigNumberish[]],
+    [void],
+    "nonpayable"
+  >;
+
+  withdrawPending: TypedContractMethod<[], [void], "nonpayable">;
 
   getFunction<T extends ContractMethod = ContractMethod>(
     key: string | FunctionFragment
@@ -693,8 +1362,34 @@ export interface CarbonCreditDEX extends BaseContract {
     "view"
   >;
   getFunction(
-    nameOrSignature: "buyCredit"
-  ): TypedContractMethod<[listingId: BigNumberish], [void], "payable">;
+    nameOrSignature: "bidRemaining"
+  ): TypedContractMethod<[bidId: BigNumberish], [bigint], "view">;
+  getFunction(
+    nameOrSignature: "bids"
+  ): TypedContractMethod<
+    [arg0: BigNumberish],
+    [
+      [bigint, string, bigint, bigint, bigint, boolean] & {
+        projectId: bigint;
+        bidder: string;
+        pricePerUnit: bigint;
+        quantity: bigint;
+        filled: bigint;
+        active: boolean;
+      }
+    ],
+    "view"
+  >;
+  getFunction(
+    nameOrSignature: "buyFromListing"
+  ): TypedContractMethod<
+    [listingId: BigNumberish, quantity: BigNumberish],
+    [void],
+    "payable"
+  >;
+  getFunction(
+    nameOrSignature: "cancelBid"
+  ): TypedContractMethod<[bidId: BigNumberish], [void], "nonpayable">;
   getFunction(
     nameOrSignature: "cancelListing"
   ): TypedContractMethod<[listingId: BigNumberish], [void], "nonpayable">;
@@ -715,14 +1410,82 @@ export interface CarbonCreditDEX extends BaseContract {
   ): TypedContractMethod<
     [arg0: BigNumberish],
     [
-      [bigint, string, boolean] & {
+      [bigint, string, boolean, boolean] & {
         projectId: bigint;
         registryId: string;
         retired: boolean;
+        exists: boolean;
       }
     ],
     "view"
   >;
+  getFunction(
+    nameOrSignature: "depositCredits"
+  ): TypedContractMethod<[creditIds: BigNumberish[]], [void], "nonpayable">;
+  getFunction(
+    nameOrSignature: "deposited"
+  ): TypedContractMethod<[arg0: BigNumberish], [boolean], "view">;
+  getFunction(
+    nameOrSignature: "depositorOf"
+  ): TypedContractMethod<[arg0: BigNumberish], [string], "view">;
+  getFunction(
+    nameOrSignature: "extendListingExpiry"
+  ): TypedContractMethod<
+    [listingId: BigNumberish, newExpiry: BigNumberish],
+    [void],
+    "nonpayable"
+  >;
+  getFunction(
+    nameOrSignature: "feeRecipient"
+  ): TypedContractMethod<[], [string], "view">;
+  getFunction(
+    nameOrSignature: "fulfillBid"
+  ): TypedContractMethod<
+    [bidId: BigNumberish, creditIds: BigNumberish[]],
+    [void],
+    "nonpayable"
+  >;
+  getFunction(
+    nameOrSignature: "getCredit"
+  ): TypedContractMethod<
+    [creditId: BigNumberish],
+    [
+      [bigint, string, boolean, boolean] & {
+        projectId: bigint;
+        registryId: string;
+        retired: boolean;
+        exists: boolean;
+      }
+    ],
+    "view"
+  >;
+  getFunction(
+    nameOrSignature: "getListingCreditIdsSlice"
+  ): TypedContractMethod<
+    [listingId: BigNumberish, offset: BigNumberish, limit: BigNumberish],
+    [bigint[]],
+    "view"
+  >;
+  getFunction(
+    nameOrSignature: "getListingMeta"
+  ): TypedContractMethod<
+    [listingId: BigNumberish],
+    [
+      [bigint, string, bigint, bigint, bigint, bigint, boolean] & {
+        projectId: bigint;
+        seller: string;
+        pricePerUnit: bigint;
+        start: bigint;
+        totalSize: bigint;
+        expiry: bigint;
+        active: boolean;
+      }
+    ],
+    "view"
+  >;
+  getFunction(
+    nameOrSignature: "getListingsByProject"
+  ): TypedContractMethod<[projectId: BigNumberish], [bigint[]], "view">;
   getFunction(
     nameOrSignature: "getProjectCredits"
   ): TypedContractMethod<[projectId: BigNumberish], [bigint[]], "view">;
@@ -734,21 +1497,33 @@ export interface CarbonCreditDEX extends BaseContract {
     "view"
   >;
   getFunction(
-    nameOrSignature: "listCredit"
+    nameOrSignature: "listDepositedCredits"
   ): TypedContractMethod<
-    [creditId: BigNumberish, price: BigNumberish],
-    [void],
+    [
+      creditIds: BigNumberish[],
+      pricePerUnit: BigNumberish,
+      expiry: BigNumberish
+    ],
+    [bigint],
     "nonpayable"
   >;
+  getFunction(
+    nameOrSignature: "listedIn"
+  ): TypedContractMethod<[arg0: BigNumberish], [bigint], "view">;
+  getFunction(
+    nameOrSignature: "listingSize"
+  ): TypedContractMethod<[listingId: BigNumberish], [bigint], "view">;
   getFunction(
     nameOrSignature: "listings"
   ): TypedContractMethod<
     [arg0: BigNumberish],
     [
-      [bigint, string, bigint, boolean] & {
-        creditId: bigint;
+      [bigint, bigint, string, bigint, bigint, boolean] & {
+        projectId: bigint;
+        start: bigint;
         seller: string;
-        price: bigint;
+        pricePerUnit: bigint;
+        expiry: bigint;
         active: boolean;
       }
     ],
@@ -762,6 +1537,9 @@ export interface CarbonCreditDEX extends BaseContract {
     "nonpayable"
   >;
   getFunction(
+    nameOrSignature: "nextBidId"
+  ): TypedContractMethod<[], [bigint], "view">;
+  getFunction(
     nameOrSignature: "nextCreditId"
   ): TypedContractMethod<[], [bigint], "view">;
   getFunction(
@@ -774,7 +1552,31 @@ export interface CarbonCreditDEX extends BaseContract {
     nameOrSignature: "owner"
   ): TypedContractMethod<[], [string], "view">;
   getFunction(
+    nameOrSignature: "pendingWithdrawals"
+  ): TypedContractMethod<[arg0: AddressLike], [bigint], "view">;
+  getFunction(
+    nameOrSignature: "placeBid"
+  ): TypedContractMethod<
+    [
+      projectId: BigNumberish,
+      pricePerUnit: BigNumberish,
+      quantity: BigNumberish
+    ],
+    [bigint],
+    "payable"
+  >;
+  getFunction(
+    nameOrSignature: "platformFeeBps"
+  ): TypedContractMethod<[], [bigint], "view">;
+  getFunction(
     nameOrSignature: "projectCredits"
+  ): TypedContractMethod<
+    [arg0: BigNumberish, arg1: BigNumberish],
+    [bigint],
+    "view"
+  >;
+  getFunction(
+    nameOrSignature: "projectListings"
   ): TypedContractMethod<
     [arg0: BigNumberish, arg1: BigNumberish],
     [bigint],
@@ -785,12 +1587,13 @@ export interface CarbonCreditDEX extends BaseContract {
   ): TypedContractMethod<
     [arg0: BigNumberish],
     [
-      [string, string, string, bigint, bigint, boolean] & {
+      [string, string, string, bigint, bigint, bigint, boolean] & {
         name: string;
         projectType: string;
         location: string;
         totalCredits: bigint;
         mintedCredits: bigint;
+        retiredCredits: bigint;
         exists: boolean;
       }
     ],
@@ -836,14 +1639,49 @@ export interface CarbonCreditDEX extends BaseContract {
     "nonpayable"
   >;
   getFunction(
+    nameOrSignature: "setFeeRecipient"
+  ): TypedContractMethod<[recipient: AddressLike], [void], "nonpayable">;
+  getFunction(
+    nameOrSignature: "setPlatformFeeBps"
+  ): TypedContractMethod<[bps: BigNumberish], [void], "nonpayable">;
+  getFunction(
+    nameOrSignature: "setProjectVerified"
+  ): TypedContractMethod<
+    [projectId: BigNumberish, verified: boolean],
+    [void],
+    "nonpayable"
+  >;
+  getFunction(
+    nameOrSignature: "setSettlementToken"
+  ): TypedContractMethod<[token: AddressLike], [void], "nonpayable">;
+  getFunction(
+    nameOrSignature: "settlementToken"
+  ): TypedContractMethod<[], [string], "view">;
+  getFunction(
     nameOrSignature: "supportsInterface"
   ): TypedContractMethod<[interfaceId: BytesLike], [boolean], "view">;
   getFunction(
     nameOrSignature: "transferOwnership"
   ): TypedContractMethod<[newOwner: AddressLike], [void], "nonpayable">;
   getFunction(
+    nameOrSignature: "updateListingPrice"
+  ): TypedContractMethod<
+    [listingId: BigNumberish, newPrice: BigNumberish],
+    [void],
+    "nonpayable"
+  >;
+  getFunction(
     nameOrSignature: "uri"
   ): TypedContractMethod<[arg0: BigNumberish], [string], "view">;
+  getFunction(
+    nameOrSignature: "verifiedProject"
+  ): TypedContractMethod<[arg0: BigNumberish], [boolean], "view">;
+  getFunction(
+    nameOrSignature: "withdrawDepositedCredits"
+  ): TypedContractMethod<[creditIds: BigNumberish[]], [void], "nonpayable">;
+  getFunction(
+    nameOrSignature: "withdrawPending"
+  ): TypedContractMethod<[], [void], "nonpayable">;
 
   getEvent(
     key: "ApprovalForAll"
@@ -853,11 +1691,25 @@ export interface CarbonCreditDEX extends BaseContract {
     ApprovalForAllEvent.OutputObject
   >;
   getEvent(
-    key: "CreditListed"
+    key: "BidCancelled"
   ): TypedContractEvent<
-    CreditListedEvent.InputTuple,
-    CreditListedEvent.OutputTuple,
-    CreditListedEvent.OutputObject
+    BidCancelledEvent.InputTuple,
+    BidCancelledEvent.OutputTuple,
+    BidCancelledEvent.OutputObject
+  >;
+  getEvent(
+    key: "BidFilled"
+  ): TypedContractEvent<
+    BidFilledEvent.InputTuple,
+    BidFilledEvent.OutputTuple,
+    BidFilledEvent.OutputObject
+  >;
+  getEvent(
+    key: "BidPlaced"
+  ): TypedContractEvent<
+    BidPlacedEvent.InputTuple,
+    BidPlacedEvent.OutputTuple,
+    BidPlacedEvent.OutputObject
   >;
   getEvent(
     key: "CreditMinted"
@@ -881,11 +1733,67 @@ export interface CarbonCreditDEX extends BaseContract {
     CreditSoldEvent.OutputObject
   >;
   getEvent(
+    key: "Deposited"
+  ): TypedContractEvent<
+    DepositedEvent.InputTuple,
+    DepositedEvent.OutputTuple,
+    DepositedEvent.OutputObject
+  >;
+  getEvent(
+    key: "FeeRecipientUpdated"
+  ): TypedContractEvent<
+    FeeRecipientUpdatedEvent.InputTuple,
+    FeeRecipientUpdatedEvent.OutputTuple,
+    FeeRecipientUpdatedEvent.OutputObject
+  >;
+  getEvent(
     key: "ListingCancelled"
   ): TypedContractEvent<
     ListingCancelledEvent.InputTuple,
     ListingCancelledEvent.OutputTuple,
     ListingCancelledEvent.OutputObject
+  >;
+  getEvent(
+    key: "ListingCreated"
+  ): TypedContractEvent<
+    ListingCreatedEvent.InputTuple,
+    ListingCreatedEvent.OutputTuple,
+    ListingCreatedEvent.OutputObject
+  >;
+  getEvent(
+    key: "ListingExpiryExtended"
+  ): TypedContractEvent<
+    ListingExpiryExtendedEvent.InputTuple,
+    ListingExpiryExtendedEvent.OutputTuple,
+    ListingExpiryExtendedEvent.OutputObject
+  >;
+  getEvent(
+    key: "ListingFilled"
+  ): TypedContractEvent<
+    ListingFilledEvent.InputTuple,
+    ListingFilledEvent.OutputTuple,
+    ListingFilledEvent.OutputObject
+  >;
+  getEvent(
+    key: "ListingPriceUpdated"
+  ): TypedContractEvent<
+    ListingPriceUpdatedEvent.InputTuple,
+    ListingPriceUpdatedEvent.OutputTuple,
+    ListingPriceUpdatedEvent.OutputObject
+  >;
+  getEvent(
+    key: "ListingSizeChanged"
+  ): TypedContractEvent<
+    ListingSizeChangedEvent.InputTuple,
+    ListingSizeChangedEvent.OutputTuple,
+    ListingSizeChangedEvent.OutputObject
+  >;
+  getEvent(
+    key: "ListingWithdrawn"
+  ): TypedContractEvent<
+    ListingWithdrawnEvent.InputTuple,
+    ListingWithdrawnEvent.OutputTuple,
+    ListingWithdrawnEvent.OutputObject
   >;
   getEvent(
     key: "OwnershipTransferred"
@@ -895,11 +1803,32 @@ export interface CarbonCreditDEX extends BaseContract {
     OwnershipTransferredEvent.OutputObject
   >;
   getEvent(
+    key: "PlatformFeeUpdated"
+  ): TypedContractEvent<
+    PlatformFeeUpdatedEvent.InputTuple,
+    PlatformFeeUpdatedEvent.OutputTuple,
+    PlatformFeeUpdatedEvent.OutputObject
+  >;
+  getEvent(
     key: "ProjectCreated"
   ): TypedContractEvent<
     ProjectCreatedEvent.InputTuple,
     ProjectCreatedEvent.OutputTuple,
     ProjectCreatedEvent.OutputObject
+  >;
+  getEvent(
+    key: "ProjectVerified"
+  ): TypedContractEvent<
+    ProjectVerifiedEvent.InputTuple,
+    ProjectVerifiedEvent.OutputTuple,
+    ProjectVerifiedEvent.OutputObject
+  >;
+  getEvent(
+    key: "SettlementTokenUpdated"
+  ): TypedContractEvent<
+    SettlementTokenUpdatedEvent.InputTuple,
+    SettlementTokenUpdatedEvent.OutputTuple,
+    SettlementTokenUpdatedEvent.OutputObject
   >;
   getEvent(
     key: "TransferBatch"
@@ -922,6 +1851,13 @@ export interface CarbonCreditDEX extends BaseContract {
     URIEvent.OutputTuple,
     URIEvent.OutputObject
   >;
+  getEvent(
+    key: "WithdrawnDeposit"
+  ): TypedContractEvent<
+    WithdrawnDepositEvent.InputTuple,
+    WithdrawnDepositEvent.OutputTuple,
+    WithdrawnDepositEvent.OutputObject
+  >;
 
   filters: {
     "ApprovalForAll(address,address,bool)": TypedContractEvent<
@@ -935,15 +1871,37 @@ export interface CarbonCreditDEX extends BaseContract {
       ApprovalForAllEvent.OutputObject
     >;
 
-    "CreditListed(uint256,uint256,uint256,address)": TypedContractEvent<
-      CreditListedEvent.InputTuple,
-      CreditListedEvent.OutputTuple,
-      CreditListedEvent.OutputObject
+    "BidCancelled(uint256,uint256)": TypedContractEvent<
+      BidCancelledEvent.InputTuple,
+      BidCancelledEvent.OutputTuple,
+      BidCancelledEvent.OutputObject
     >;
-    CreditListed: TypedContractEvent<
-      CreditListedEvent.InputTuple,
-      CreditListedEvent.OutputTuple,
-      CreditListedEvent.OutputObject
+    BidCancelled: TypedContractEvent<
+      BidCancelledEvent.InputTuple,
+      BidCancelledEvent.OutputTuple,
+      BidCancelledEvent.OutputObject
+    >;
+
+    "BidFilled(uint256,uint256,address,uint256[],uint256)": TypedContractEvent<
+      BidFilledEvent.InputTuple,
+      BidFilledEvent.OutputTuple,
+      BidFilledEvent.OutputObject
+    >;
+    BidFilled: TypedContractEvent<
+      BidFilledEvent.InputTuple,
+      BidFilledEvent.OutputTuple,
+      BidFilledEvent.OutputObject
+    >;
+
+    "BidPlaced(uint256,uint256,address,uint256,uint256,uint256)": TypedContractEvent<
+      BidPlacedEvent.InputTuple,
+      BidPlacedEvent.OutputTuple,
+      BidPlacedEvent.OutputObject
+    >;
+    BidPlaced: TypedContractEvent<
+      BidPlacedEvent.InputTuple,
+      BidPlacedEvent.OutputTuple,
+      BidPlacedEvent.OutputObject
     >;
 
     "CreditMinted(uint256,uint256,string)": TypedContractEvent<
@@ -979,6 +1937,28 @@ export interface CarbonCreditDEX extends BaseContract {
       CreditSoldEvent.OutputObject
     >;
 
+    "Deposited(address,uint256)": TypedContractEvent<
+      DepositedEvent.InputTuple,
+      DepositedEvent.OutputTuple,
+      DepositedEvent.OutputObject
+    >;
+    Deposited: TypedContractEvent<
+      DepositedEvent.InputTuple,
+      DepositedEvent.OutputTuple,
+      DepositedEvent.OutputObject
+    >;
+
+    "FeeRecipientUpdated(address)": TypedContractEvent<
+      FeeRecipientUpdatedEvent.InputTuple,
+      FeeRecipientUpdatedEvent.OutputTuple,
+      FeeRecipientUpdatedEvent.OutputObject
+    >;
+    FeeRecipientUpdated: TypedContractEvent<
+      FeeRecipientUpdatedEvent.InputTuple,
+      FeeRecipientUpdatedEvent.OutputTuple,
+      FeeRecipientUpdatedEvent.OutputObject
+    >;
+
     "ListingCancelled(uint256)": TypedContractEvent<
       ListingCancelledEvent.InputTuple,
       ListingCancelledEvent.OutputTuple,
@@ -988,6 +1968,72 @@ export interface CarbonCreditDEX extends BaseContract {
       ListingCancelledEvent.InputTuple,
       ListingCancelledEvent.OutputTuple,
       ListingCancelledEvent.OutputObject
+    >;
+
+    "ListingCreated(uint256,uint256,address,uint256,uint256,uint256)": TypedContractEvent<
+      ListingCreatedEvent.InputTuple,
+      ListingCreatedEvent.OutputTuple,
+      ListingCreatedEvent.OutputObject
+    >;
+    ListingCreated: TypedContractEvent<
+      ListingCreatedEvent.InputTuple,
+      ListingCreatedEvent.OutputTuple,
+      ListingCreatedEvent.OutputObject
+    >;
+
+    "ListingExpiryExtended(uint256,uint256,uint256)": TypedContractEvent<
+      ListingExpiryExtendedEvent.InputTuple,
+      ListingExpiryExtendedEvent.OutputTuple,
+      ListingExpiryExtendedEvent.OutputObject
+    >;
+    ListingExpiryExtended: TypedContractEvent<
+      ListingExpiryExtendedEvent.InputTuple,
+      ListingExpiryExtendedEvent.OutputTuple,
+      ListingExpiryExtendedEvent.OutputObject
+    >;
+
+    "ListingFilled(uint256,uint256,address,uint256[],uint256)": TypedContractEvent<
+      ListingFilledEvent.InputTuple,
+      ListingFilledEvent.OutputTuple,
+      ListingFilledEvent.OutputObject
+    >;
+    ListingFilled: TypedContractEvent<
+      ListingFilledEvent.InputTuple,
+      ListingFilledEvent.OutputTuple,
+      ListingFilledEvent.OutputObject
+    >;
+
+    "ListingPriceUpdated(uint256,uint256,uint256)": TypedContractEvent<
+      ListingPriceUpdatedEvent.InputTuple,
+      ListingPriceUpdatedEvent.OutputTuple,
+      ListingPriceUpdatedEvent.OutputObject
+    >;
+    ListingPriceUpdated: TypedContractEvent<
+      ListingPriceUpdatedEvent.InputTuple,
+      ListingPriceUpdatedEvent.OutputTuple,
+      ListingPriceUpdatedEvent.OutputObject
+    >;
+
+    "ListingSizeChanged(uint256,uint256)": TypedContractEvent<
+      ListingSizeChangedEvent.InputTuple,
+      ListingSizeChangedEvent.OutputTuple,
+      ListingSizeChangedEvent.OutputObject
+    >;
+    ListingSizeChanged: TypedContractEvent<
+      ListingSizeChangedEvent.InputTuple,
+      ListingSizeChangedEvent.OutputTuple,
+      ListingSizeChangedEvent.OutputObject
+    >;
+
+    "ListingWithdrawn(uint256)": TypedContractEvent<
+      ListingWithdrawnEvent.InputTuple,
+      ListingWithdrawnEvent.OutputTuple,
+      ListingWithdrawnEvent.OutputObject
+    >;
+    ListingWithdrawn: TypedContractEvent<
+      ListingWithdrawnEvent.InputTuple,
+      ListingWithdrawnEvent.OutputTuple,
+      ListingWithdrawnEvent.OutputObject
     >;
 
     "OwnershipTransferred(address,address)": TypedContractEvent<
@@ -1001,6 +2047,17 @@ export interface CarbonCreditDEX extends BaseContract {
       OwnershipTransferredEvent.OutputObject
     >;
 
+    "PlatformFeeUpdated(uint256)": TypedContractEvent<
+      PlatformFeeUpdatedEvent.InputTuple,
+      PlatformFeeUpdatedEvent.OutputTuple,
+      PlatformFeeUpdatedEvent.OutputObject
+    >;
+    PlatformFeeUpdated: TypedContractEvent<
+      PlatformFeeUpdatedEvent.InputTuple,
+      PlatformFeeUpdatedEvent.OutputTuple,
+      PlatformFeeUpdatedEvent.OutputObject
+    >;
+
     "ProjectCreated(uint256,string,uint256)": TypedContractEvent<
       ProjectCreatedEvent.InputTuple,
       ProjectCreatedEvent.OutputTuple,
@@ -1010,6 +2067,28 @@ export interface CarbonCreditDEX extends BaseContract {
       ProjectCreatedEvent.InputTuple,
       ProjectCreatedEvent.OutputTuple,
       ProjectCreatedEvent.OutputObject
+    >;
+
+    "ProjectVerified(uint256,bool)": TypedContractEvent<
+      ProjectVerifiedEvent.InputTuple,
+      ProjectVerifiedEvent.OutputTuple,
+      ProjectVerifiedEvent.OutputObject
+    >;
+    ProjectVerified: TypedContractEvent<
+      ProjectVerifiedEvent.InputTuple,
+      ProjectVerifiedEvent.OutputTuple,
+      ProjectVerifiedEvent.OutputObject
+    >;
+
+    "SettlementTokenUpdated(address)": TypedContractEvent<
+      SettlementTokenUpdatedEvent.InputTuple,
+      SettlementTokenUpdatedEvent.OutputTuple,
+      SettlementTokenUpdatedEvent.OutputObject
+    >;
+    SettlementTokenUpdated: TypedContractEvent<
+      SettlementTokenUpdatedEvent.InputTuple,
+      SettlementTokenUpdatedEvent.OutputTuple,
+      SettlementTokenUpdatedEvent.OutputObject
     >;
 
     "TransferBatch(address,address,address,uint256[],uint256[])": TypedContractEvent<
@@ -1043,6 +2122,17 @@ export interface CarbonCreditDEX extends BaseContract {
       URIEvent.InputTuple,
       URIEvent.OutputTuple,
       URIEvent.OutputObject
+    >;
+
+    "WithdrawnDeposit(address,uint256)": TypedContractEvent<
+      WithdrawnDepositEvent.InputTuple,
+      WithdrawnDepositEvent.OutputTuple,
+      WithdrawnDepositEvent.OutputObject
+    >;
+    WithdrawnDeposit: TypedContractEvent<
+      WithdrawnDepositEvent.InputTuple,
+      WithdrawnDepositEvent.OutputTuple,
+      WithdrawnDepositEvent.OutputObject
     >;
   };
 }

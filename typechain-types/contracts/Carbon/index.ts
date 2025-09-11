@@ -3,3 +3,5 @@
 /* eslint-disable */
 import type * as carbonCreditSol from "./CarbonCredit.sol";
 export type { carbonCreditSol };
+import type * as multiSigVerificationOracleSol from "./MultiSigVerificationOracle.sol";
+export type { multiSigVerificationOracleSol };

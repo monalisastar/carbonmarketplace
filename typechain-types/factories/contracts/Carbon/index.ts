@@ -2,3 +2,4 @@
 /* tslint:disable */
 /* eslint-disable */
 export * as carbonCreditSol from "./CarbonCredit.sol";
+export * as multiSigVerificationOracleSol from "./MultiSigVerificationOracle.sol";
